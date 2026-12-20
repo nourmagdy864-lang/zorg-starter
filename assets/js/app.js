@@ -194,7 +194,7 @@
   /* ---------- كود QR ---------- */
   const qrBox = $("#qrCanvas");
   if (qrBox && typeof window.qrcode === "function") {
-    const target = (C.qr && C.qr.target) || location.href;
+    const target = (C.qr && C.qr.target) || location.origin + location.pathname;
     try {
       const qr = window.qrcode(0, "M");
       qr.addData(target);
