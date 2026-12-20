@@ -1,9 +1,9 @@
 /* Zorg Starter — service worker
    بيخلي الموقع يفتح بسرعة وبيشتغل أوفلاين.
-   - صفحات HTML: من الشبكة الأول (عشان أي تعديل يوصل فورًا)، ومن الكاش لو النت وقع.
-   - ملفات ثابتة (CSS/JS/صور): من الكاش فورًا وبيتحدث في الخلفية.
+   الطريقة: الشبكة الأول دايمًا (عشان أي تعديل يوصل فورًا للزوار)،
+   والكاش بيشتغل بديل بس لو النت وقع.
    غيّر رقم النسخة (v1 → v2 …) لما تغيّر قائمة الملفات الأساسية. */
-const CACHE = "zorg-starter-v3";
+const CACHE = "zorg-starter-v4";
 const CORE = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "assets/css/style.css", "assets/js/app.js", "assets/js/qr.min.js",
@@ -30,24 +30,10 @@ self.addEventListener("fetch", (e) => {
 
   const isHTML = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
 
-  if (isHTML) {
-    e.respondWith(
-      fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
-    );
-    return;
-  }
-
-  // stale-while-revalidate
   e.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
-        return res;
-      }).catch(() => null);
-      return cached || network.then((res) => res || Response.error());
-    })
+    fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then((r) => (isHTML ? (r || caches.match("index.html")) : r)).then((r) => r || Response.error()))
   );
 });
