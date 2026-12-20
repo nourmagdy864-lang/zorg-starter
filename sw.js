@@ -3,11 +3,11 @@
    الطريقة: الشبكة الأول دايمًا (عشان أي تعديل يوصل فورًا للزوار)،
    والكاش بيشتغل بديل بس لو النت وقع.
    غيّر رقم النسخة (v1 → v2 …) لما تغيّر قائمة الملفات الأساسية. */
-const CACHE = "zorg-starter-v6";
+const CACHE = "zorg-starter-v8";
 const CORE = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "assets/css/style.css", "assets/js/guard.js", "assets/js/app.js", "assets/js/qr.min.js",
-  "assets/img/hero.webp", "assets/icons/icon-192.png"
+  "assets/img/hero.webp", "assets/img/logo.png", "assets/icons/icon-192.png"
 ];
 
 self.addEventListener("install", (e) => {

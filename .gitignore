@@ -3,3 +3,6 @@ _preview.html
 .DS_Store
 node_modules/
 *.log
+tall*.html
+dbg*.html
+acc-*.html

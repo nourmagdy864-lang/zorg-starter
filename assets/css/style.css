@@ -1,6 +1,7 @@
 /* ============================================================
    ZORG STARTER — style.css
-   أسود هادي + روز. الألوان بتيجي من config.js كمتغيرات CSS.
+   أسود هادي + لون علامة واحد. الألوان بتيجي من config.js كمتغيرات CSS،
+   والشفافيات بتتظبط من --accent-rgb اللي app.js بيحسبها من نفس اللون.
    موبايل الأول (390px)، وبعدين الديسكتوب.
    ============================================================ */
 
@@ -11,8 +12,8 @@
 @font-face{font-family:"Plex Arabic";src:url("../../fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
-  --bg:#0a090c; --surface:#141118; --text:#f5f0ea; --muted:#a79ea6;
-  --accent:#c05c72; --accent-text:#170a0e;
+  --bg:#0a0a0a; --surface:#151310; --text:#f4efe6; --muted:#a89f92;
+  --accent:#bfa050; --accent-text:#12100b; --accent-rgb:191,160,80;
   --line:rgba(245,240,234,.10);
   --line-2:rgba(245,240,234,.20);
   --r:20px; --r-lg:26px;
@@ -30,7 +31,7 @@ body{
   font-family:var(--body);font-weight:400;line-height:1.8;
   font-size:clamp(15px,.55vw + 13.2px,16.5px);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  background-image:radial-gradient(120% 55% at 50% 0%,rgba(192,92,114,.07),transparent 60%);
+  background-image:radial-gradient(120% 55% at 50% 0%,rgba(var(--accent-rgb),.07),transparent 60%);
   background-repeat:no-repeat;
   padding-bottom:calc(4.6rem + env(safe-area-inset-bottom));
 }
@@ -68,8 +69,8 @@ p{margin:0}
   transition:transform .3s var(--ease),background .25s,border-color .25s,color .25s,box-shadow .3s;
 }
 .btn svg{width:1.1em;height:1.1em;fill:currentColor;flex:none}
-.btn-accent{background:var(--accent);color:var(--accent-text);box-shadow:0 14px 30px -16px rgba(192,92,114,.85)}
-.btn-accent:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(192,92,114,.9)}
+.btn-accent{background:var(--accent);color:var(--accent-text);box-shadow:0 14px 30px -16px rgba(var(--accent-rgb),.85)}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(var(--accent-rgb),.9)}
 .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn-sm{padding:.66rem 1.05rem;font-size:.86rem}
@@ -82,10 +83,13 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:.6rem}
 .mark{
   width:2.3rem;height:2.3rem;flex:none;display:grid;place-items:center;border-radius:50%;
-  border:1px solid rgba(192,92,114,.5);color:var(--accent);
-  background:radial-gradient(circle at 50% 30%,rgba(192,92,114,.22),transparent 72%);
+  border:1px solid rgba(var(--accent-rgb),.5);color:var(--accent);
+  background:radial-gradient(circle at 50% 30%,rgba(var(--accent-rgb),.22),transparent 72%);
 }
 .mark svg{width:1.05rem;height:1.05rem}
+.mark.has-logo{width:auto;height:2.05rem;border:0;background:none;border-radius:0}
+.mark.has-logo svg{display:none}
+.mark.has-logo .logo-img{height:2.05rem;width:auto;max-width:none;display:block}
 .bt{display:flex;flex-direction:column;line-height:1.22}
 .bt strong{font-family:var(--display);font-size:1.06rem}
 .bt small{color:var(--muted);font-size:.68rem;letter-spacing:.02em}
@@ -96,7 +100,7 @@ p{margin:0}
 .nav a:hover::after{transform:scaleX(1)}
 .ha{display:flex;align-items:center;gap:.55rem}
 .badge{display:none;align-items:center;gap:.4rem;font-size:.74rem;color:var(--muted);white-space:nowrap}
-.badge .dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(192,92,114,.16)}
+.badge .dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.16)}
 .badge[data-state="open"]{color:#8fce9a}
 .badge[data-state="open"] .dot{background:#5fc46f;box-shadow:0 0 0 3px rgba(95,196,111,.18)}
 .badge[data-state="closed"]{color:#c98b80}
@@ -117,7 +121,7 @@ p{margin:0}
   position:absolute;inset:0;
   background:
     linear-gradient(to top,var(--bg) 3%,rgba(10,9,12,.9) 30%,rgba(10,9,12,.5) 62%,rgba(10,9,12,.55) 100%),
-    radial-gradient(90% 55% at 50% 100%,rgba(192,92,114,.22),transparent 72%);
+    radial-gradient(90% 55% at 50% 100%,rgba(var(--accent-rgb),.20),transparent 72%);
 }
 .grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
@@ -188,7 +192,7 @@ p{margin:0}
   transition:background .2s,border-color .2s,color .2s;
 }
 .sz small{font-family:var(--body);font-size:.6rem;color:var(--muted);margin-inline-start:.1rem}
-.sz:hover{background:rgba(192,92,114,.14);border-color:rgba(192,92,114,.4);color:var(--accent)}
+.sz:hover{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.4);color:var(--accent)}
 .sz:hover small{color:var(--accent)}
 .dish-single{grid-column:2/-1;text-align:end;font-family:var(--display);color:var(--accent);font-size:1rem}
 .dish-single small{font-family:var(--body);font-size:.62rem;color:var(--muted);margin-inline-start:.12rem}
@@ -201,7 +205,7 @@ p{margin:0}
   background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);
   display:grid;gap:.35rem;transition:border-color .25s,transform .3s var(--ease);
 }
-.offer:hover{border-color:rgba(192,92,114,.45);transform:translateY(-3px)}
+.offer:hover{border-color:rgba(var(--accent-rgb),.45);transform:translateY(-3px)}
 .offer .ofk{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
 .offer h3{font-size:.98rem;line-height:1.45;font-family:var(--body);font-weight:500;color:#e9e2dc}
 .of-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.45rem}
@@ -213,8 +217,6 @@ p{margin:0}
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .gallery-grid figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:var(--surface);cursor:zoom-in}
 .gallery-grid img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;transition:transform .9s var(--ease),filter .4s}
-.gallery-grid figure:first-child{grid-column:span 2}
-.gallery-grid figure:first-child img{aspect-ratio:16/11}
 .gallery-grid figure:hover img{transform:scale(1.045)}
 .gallery-grid figcaption{
   position:absolute;inset-inline:0;bottom:0;padding:1.4rem .8rem .7rem;font-size:.74rem;color:#eee8e2;
@@ -258,6 +260,8 @@ p{margin:0}
 .foot-in{display:flex;flex-direction:column;gap:.9rem}
 .foot-brand{display:flex;align-items:center;gap:.6rem}
 .foot-brand .mark{width:2rem;height:2rem}
+.foot-brand .mark.has-logo{width:auto;height:1.75rem}
+.foot-brand .mark.has-logo .logo-img{height:1.75rem}
 .foot-brand .mark svg{width:.9rem;height:.9rem}
 .foot-brand strong{font-family:var(--display);font-size:.98rem;display:block;line-height:1.2}
 .foot-brand small{color:var(--muted);font-size:.66rem}
@@ -287,8 +291,6 @@ p{margin:0}
 @media (min-width:600px){
   .badge{display:inline-flex}
   .gallery-grid{grid-template-columns:repeat(3,1fr);gap:.7rem}
-  .gallery-grid figure:first-child{grid-column:span 2;grid-row:span 2}
-  .gallery-grid figure:first-child img{aspect-ratio:auto;height:100%}
   .offer-grid{grid-template-columns:repeat(3,1fr)}
   .offer{min-height:158px;align-content:space-between}
   .legend,.dish{grid-template-columns:1fr repeat(3,4.6rem)}
@@ -333,7 +335,7 @@ p{margin:0}
 /* ============================================================
    حماية الديمو — البانر والأزرار المقفولة
    كل ده بيشتغل بس لما <html> ياخد كلاس guard-on، يعني الإعدادات
-   لسه ديمو سينيوريتا والموقع مش على رابط الديمو. على الديمو نفسه
+   لسه ديمو الكشك والموقع مش على رابط الديمو. على الديمو نفسه
    مفيش أي ستايل من هنا بيتطبق.
    ============================================================ */
 .guard{
@@ -361,3 +363,22 @@ html.guard-on .skip{top:calc(var(--guard-h,0px) + .5rem)}
 html.guard-on [data-guard-blocked]{opacity:.5;cursor:not-allowed;filter:grayscale(.35)}
 html.guard-on [data-guard-blocked]:focus-visible{outline:2px dashed #f2b544;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.guard.is-flash{animation:none}}
+
+/* ---------- هيرو الديسكتوب: صورة على جنب بتدوب في الأسود ---------- */
+@media (min-width:900px){
+  .hero-media img{
+    position:absolute;inset-block:0;inset-inline-end:0;width:min(54%,860px);height:100%;
+    object-fit:cover;object-position:50% 42%;
+    -webkit-mask-image:linear-gradient(to right,#000 58%,transparent 100%);
+            mask-image:linear-gradient(to right,#000 58%,transparent 100%);
+  }
+  .hero-veil{
+    background:
+      linear-gradient(to top,var(--bg) 2%,rgba(10,9,12,.82) 26%,rgba(10,9,12,.34) 60%,rgba(10,9,12,.46) 100%),
+      linear-gradient(to left,rgba(10,9,12,.92) 0%,rgba(10,9,12,.62) 34%,rgba(10,9,12,0) 68%),
+      radial-gradient(70% 62% at 78% 68%,rgba(var(--accent-rgb),.16),transparent 72%);
+  }
+}
+@media (max-width:899px){
+  .mark.has-logo ~ .bt{display:none}
+}

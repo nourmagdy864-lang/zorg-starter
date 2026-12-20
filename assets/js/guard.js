@@ -2,10 +2,10 @@
    ZORG STARTER — guard.js
    حماية الديمو. الملف ده مش بيتظبط — سيبه زي ما هو.
 
-   شغله: لو config.js لسه فيه أرقام سينيوريتا الحقيقية (الديمو)،
+   شغله: لو config.js لسه فيه أرقام الكشك الحقيقية (الديمو)،
    والموقع شغال على أي دومين غير رابط الديمو الرسمي، بيقفل أزرار
    الطلب والاتصال ويطلع بانر للمطوّر — عشان مفيش طلب حقيقي يوصل
-   لسينيوريتا من موقع عميل لسه مااتظبطش.
+   للكشك من موقع عميل لسه مااتظبطش.
 
    على رابط الديمو نفسه (nourmagdy864-lang.github.io/zorg-starter)
    مفيش أي حاجة بتتغير: لا بانر ولا أزرار مقفولة.
@@ -13,10 +13,10 @@
 (function () {
   "use strict";
 
-  /* بصمة الديمو — أرقام سينيوريتا الحقيقية اللي متشحنة مع القالب */
+  /* بصمة الديمو — أرقام الكشك الحقيقية اللي متشحنة مع القالب */
   var DEMO = {
-    phone: "201124767732",
-    whatsapp: "201124767732",
+    phone: "201096543496",
+    whatsapp: "201096543496",
     host: "nourmagdy864-lang.github.io",
     path: "/zorg-starter"
   };
@@ -57,8 +57,8 @@
     el.setAttribute("dir", "rtl");
     el.innerHTML =
       '<div class="guard-in"><div class="guard-txt">' +
-        '<b>وضع الديمو — إعدادات سينيوريتا لسه موجودة (' + demoFields.join(" + ") + ')</b>' +
-        '<span>أزرار الطلب والاتصال مقفولة عشان مفيش طلب حقيقي يوصل لسينيوريتا. غيّر التليفون والواتساب في <code>config.js</code>، وبعدها كمّل تشك ليست «قبل النشر» في <code>README.md</code>.</span>' +
+        '<b>وضع الديمو — إعدادات الكشك لسه موجودة (' + demoFields.join(" + ") + ')</b>' +
+        '<span>أزرار الطلب والاتصال مقفولة عشان مفيش طلب حقيقي يوصل للكشك. غيّر التليفون والواتساب في <code>config.js</code>، وبعدها كمّل تشك ليست «قبل النشر» في <code>README.md</code>.</span>' +
         '<span class="guard-en" dir="ltr">Demo config detected: order and call actions are disabled. Replace <code>contact.phone</code> and <code>contact.whatsapp</code> in config.js, then follow the pre-deploy checklist in README.md.</span>' +
       '</div></div>';
     document.body.insertBefore(el, document.body.firstChild);

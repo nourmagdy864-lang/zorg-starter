@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>سينيوريتا — بيتزا &amp; وافل | محطة الرمل، الإسكندرية</title>
-<meta name="description" content="بيتزا طازة بثلاث أحجام، وافل سادة وحلو، وصوصات وشوكولاتة فاخرة. محطة الرمل — الإسكندرية، والطلبات بالطلب المسبق.">
-<meta name="theme-color" content="#0a090c">
+<title>الكشك — حواوشي · برجر · فرايز | توصيل يومي</title>
+<meta name="description" content="حواوشي لحمة طازة على عيش بلدي، برجر فراخ كرسبي، سماش بيف وفرايز بالصوصات — من مطعم الكشك، توصيل يومياً من ١٢ الضهر لحد ٣ الصبح.">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/favicon.png" sizes="32x32">
-<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon.png" sizes="512x512">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
 <meta property="og:type" content="restaurant">
-<meta property="og:site_name" content="سينيوريتا">
-<meta property="og:title" content="سينيوريتا — بيتزا &amp; وافل">
-<meta property="og:description" content="بيتزا طازة، وافل سادة وحلو، صوصات وشوكولاتة فاخرة. محطة الرمل — الإسكندرية.">
+<meta property="og:site_name" content="الكشك">
+<meta property="og:title" content="الكشك — حواوشي · برجر · فرايز">
+<meta property="og:description" content="حواوشي على عيش بلدي، برجر فراخ كرسبي، سماش بيف وفرايز — توصيل يومياً من ١٢ الضهر لحد ٣ الصبح.">
 <meta property="og:image" content="https://nourmagdy864-lang.github.io/zorg-starter/assets/img/og.webp">
 <meta property="og:url" content="https://nourmagdy864-lang.github.io/zorg-starter/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="سينيوريتا — بيتزا &amp; وافل">
+<meta name="twitter:title" content="الكشك — حواوشي · برجر · فرايز">
 <meta name="twitter:image" content="https://nourmagdy864-lang.github.io/zorg-starter/assets/img/og.webp">
 
 <link rel="preload" href="fonts/changa-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero.webp" as="image" media="(max-width:719px)">
-<link rel="preload" href="assets/img/hero-wide.webp" as="image" media="(min-width:720px)">
+<link rel="preload" href="assets/img/hero.webp" as="image">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -33,27 +31,28 @@
 
 <header class="hdr" id="top">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top" aria-label="سينيوريتا">
+    <a class="brand" href="#top" aria-label="الكشك">
       <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.9C9.4 19.1 3.9 15.3 2.9 11.8A5 5 0 0 1 12 7.2a5 5 0 0 1 9.1 4.6c-1 3.5-6.5 7.3-9.1 9.1Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.3 7.6 12 3.2l8.7 4.4v8.8L12 20.8l-8.7-4.4V7.6Z"/><path d="M3.3 7.6 12 12l8.7-4.4M12 12v8.8"/><path d="m7.6 5.4 8.8 4.4v3.3"/></svg>
+        <img class="logo-img" alt="" hidden>
       </span>
       <span class="bt">
-        <strong data-zorg="brandName">سينيوريتا</strong>
-        <small data-zorg="tagline">بيتزا &amp; وافل</small>
+        <strong data-zorg="brandName">الكشك</strong>
+        <small data-zorg="tagline">حواوشي · برجر · فرايز</small>
       </span>
     </a>
 
     <nav class="nav" id="nav" aria-label="القائمة">
       <a href="#about">عننا</a>
       <a href="#menu">المنيو</a>
-      <a href="#offers">العروض</a>
+      <a href="#offers">الأكثر طلباً</a>
       <a href="#gallery">صور</a>
-      <a href="#place">مكاننا</a>
+      <a href="#place">التوصيل</a>
     </nav>
 
     <div class="ha">
       <span class="badge" id="openStatus" data-state="static" title="حالة الطلبات">
-        <span class="dot" aria-hidden="true"></span><span class="status-text" data-zorg="badge">بالطلب المسبق</span>
+        <span class="dot" aria-hidden="true"></span><span class="status-text" data-zorg="badge"></span>
       </span>
       <a class="btn btn-accent btn-sm hdr-cta" data-action="whatsapp" href="#place">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9c0 1.75.46 3.45 1.33 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.2h.01A9.9 9.9 0 0 0 22 11.9 9.9 9.9 0 0 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.03-.2-.31a8.2 8.2 0 0 1-1.26-4.35 8.22 8.22 0 0 1 14.03-5.81 8.15 8.15 0 0 1 2.4 5.82 8.22 8.22 0 0 1-8.22 8.19Zm4.5-6.14c-.24-.12-1.45-.71-1.67-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.36-1.7-.15-.24-.02-.37.1-.49.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.46-.07 1.45-.59 1.66-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
@@ -70,17 +69,14 @@
 
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <picture>
-        <source media="(min-width:720px)" srcset="assets/img/hero-wide.webp">
-        <img id="heroImg" src="assets/img/hero.webp" alt="" width="1200" height="1600" fetchpriority="high">
-      </picture>
+      <img id="heroImg" src="assets/img/hero.webp" alt="" width="720" height="1280" fetchpriority="high">
       <span class="hero-veil"></span>
       <span class="grain"></span>
     </div>
     <div class="wrap hero-in">
-      <p class="eyebrow" data-zorg="heroKicker">Raml Station · Alexandria</p>
-      <h1 class="display hero-title" data-zorg="heroTitle">سينيوريتا</h1>
-      <p class="hero-tag"><bdi dir="ltr" data-zorg="heroTag">PIZZA &amp; WAFFLE</bdi></p>
+      <p class="eyebrow" data-zorg="heroKicker">EL KUSHK · EST. 2018</p>
+      <h1 class="display hero-title" data-zorg="heroTitle">الكشك</h1>
+      <p class="hero-tag"><bdi dir="ltr" data-zorg="heroTag">HAWASHI · BURGER · FRIES</bdi></p>
       <p class="hero-sub" data-zorg="heroSub"></p>
       <ul class="chips" id="heroChips"></ul>
       <div class="cta-row">
@@ -99,11 +95,11 @@
   <section class="sec about" id="about">
     <div class="wrap about-grid">
       <figure class="about-media reveal">
-        <img id="aboutImg" src="assets/img/chef.webp" alt="شيف إيمان في المطبخ" width="900" height="1125" loading="lazy">
-        <figcaption class="media-badge"><bdi dir="ltr" data-zorg="aboutBadge">Chef Eman</bdi></figcaption>
+        <img id="aboutImg" src="assets/img/about.webp" alt="فرايز ودجاج كرسبي من الكشك" width="900" height="1125" loading="lazy">
+        <figcaption class="media-badge"><bdi dir="ltr" data-zorg="aboutBadge">El Kushk</bdi></figcaption>
       </figure>
       <div class="about-body">
-        <p class="eyebrow" data-zorg="aboutKicker">From the kitchen</p>
+        <p class="eyebrow" data-zorg="aboutKicker">من مطبخ الكشك</p>
         <h2 class="display h2 reveal" data-zorg="aboutTitle"></h2>
         <blockquote class="quote reveal" data-zorg="aboutQuote"></blockquote>
         <p class="lede reveal" data-zorg="aboutBody"></p>
@@ -115,7 +111,7 @@
   <section class="sec menu-sec" id="menu">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-zorg="menuKicker">Pizza menu</p>
+        <p class="eyebrow" data-zorg="menuKicker">منيو الكشك</p>
         <h2 class="display h2" data-zorg="menuTitle"></h2>
         <p class="lede" data-zorg="menuNote"></p>
       </div>
@@ -128,7 +124,7 @@
   <section class="sec offers" id="offers">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-zorg="offersKicker">Offers</p>
+        <p class="eyebrow" data-zorg="offersKicker">Popular</p>
         <h2 class="display h2" data-zorg="offersTitle"></h2>
         <p class="lede" data-zorg="offersNote"></p>
       </div>
@@ -139,7 +135,7 @@
   <section class="sec gallery" id="gallery">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-zorg="galleryKicker">From the oven</p>
+        <p class="eyebrow" data-zorg="galleryKicker">من المطبخ</p>
         <h2 class="display h2" data-zorg="galleryTitle"></h2>
       </div>
       <div class="gallery-grid" id="galleryGrid"></div>
@@ -149,7 +145,7 @@
   <section class="sec steps" id="how">
     <div class="wrap steps-grid">
       <div>
-        <p class="eyebrow" data-zorg="stepsKicker">By reservation</p>
+        <p class="eyebrow" data-zorg="stepsKicker">اطلب في ٣ خطوات</p>
         <h2 class="display h2" data-zorg="stepsTitle"></h2>
         <p class="lede" data-zorg="stepsNote"></p>
         <a class="btn btn-accent steps-cta" data-action="whatsapp" href="#place">
@@ -163,7 +159,7 @@
   <section class="sec place" id="place">
     <div class="wrap place-grid">
       <div class="place-body">
-        <p class="eyebrow" data-zorg="placeKicker">Find us</p>
+        <p class="eyebrow" data-zorg="placeKicker">Delivery</p>
         <h2 class="display h2" data-zorg="placeTitle"></h2>
         <p class="place-addr" id="placeAddress"></p>
         <p class="place-note" data-zorg="placeNote"></p>
@@ -184,7 +180,7 @@
         <div class="socials" id="socials"></div>
       </div>
       <figure class="place-media reveal">
-        <img id="placeImg" src="assets/img/oven-fire.webp" alt="فرن الحطب في سينيوريتا" width="1200" height="900" loading="lazy">
+        <img id="placeImg" src="assets/img/place.webp" alt="بوكسات الكشك بالفرايز والصوصات" width="1200" height="900" loading="lazy">
       </figure>
     </div>
   </section>
@@ -194,10 +190,13 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.9C9.4 19.1 3.9 15.3 2.9 11.8A5 5 0 0 1 12 7.2a5 5 0 0 1 9.1 4.6c-1 3.5-6.5 7.3-9.1 9.1Z"/></svg></span>
-      <span class="bt"><strong data-zorg="brandName">سينيوريتا</strong><small data-zorg="tagline">بيتزا &amp; وافل</small></span>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3.3 7.6 12 3.2l8.7 4.4v8.8L12 20.8l-8.7-4.4V7.6Z"/><path d="M3.3 7.6 12 12l8.7-4.4M12 12v8.8"/><path d="m7.6 5.4 8.8 4.4v3.3"/></svg>
+        <img class="logo-img" alt="" hidden>
+      </span>
+      <span class="bt"><strong data-zorg="brandName">الكشك</strong><small data-zorg="tagline">حواوشي · برجر · فرايز</small></span>
     </div>
-    <p class="copy">© <span id="year">2026</span> <span data-zorg="brandName">سينيوريتا</span> · <span data-zorg="copyNote">كل الحقوق محفوظة</span></p>
+    <p class="copy">© <span id="year">2026</span> <span data-zorg="brandName">الكشك</span> · <span data-zorg="copyNote">كل الحقوق محفوظة</span></p>
     <p class="credit"><a id="creditLink" href="#" target="_blank" rel="noopener" data-zorg="credit">تصميم وتطوير Zorg Media</a></p>
   </div>
 </footer>

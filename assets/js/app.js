@@ -16,12 +16,32 @@
   const root = document.documentElement.style;
   const map = { bg: "--bg", surface: "--surface", text: "--text", muted: "--muted", accent: "--accent", accentText: "--accent-text" };
   Object.keys(map).forEach(k => { if (colors[k]) root.setProperty(map[k], colors[k]); });
+  /* نفس لون العلامة كـ r,g,b — الشفافيات في style.css بتقراه */
+  const toRgb = (hex) => {
+    const h = String(hex || "").trim().replace("#", "");
+    const f = h.length === 3 ? h.split("").map(c => c + c).join("") : h;
+    const v = parseInt(f, 16);
+    return isNaN(v) ? null : [(v >> 16) & 255, (v >> 8) & 255, v & 255].join(",");
+  };
+  if (colors.accent) { const rgb = toRgb(colors.accent); if (rgb) root.setProperty("--accent-rgb", rgb); }
   const theme = $('meta[name="theme-color"]');
   if (theme && colors.bg) theme.setAttribute("content", colors.bg);
 
   /* ---------- نصوص ---------- */
   const setText = (key, value) => { if (value == null) return; $$(`[data-zorg="${key}"]`).forEach(el => { el.textContent = value; }); };
   setText("brandName", brand.name);
+  /* لو فيه وردمارك للعميل، بياخد مكان الأيقونة والنص */
+  if (brand.logo) {
+    $$(".mark").forEach(m => {
+      const img = m.querySelector(".logo-img");
+      if (!img) return;
+      img.src = brand.logo; img.hidden = false; img.alt = brand.name || "";
+      const svg = m.querySelector("svg");
+      if (svg) { svg.setAttribute("hidden", ""); svg.style.display = "none"; }
+      m.classList.add("has-logo");
+    });
+    $$(".bt strong").forEach(el => { el.hidden = true; });
+  }
   setText("tagline", brand.tagline);
   setText("badge", C.contact?.badge);
   setText("heroKicker", C.hero?.kicker);
@@ -71,7 +91,7 @@
   if (brand.name) document.title = `${brand.name} — ${brand.tagline || ""}`.trim();
 
   /* ---------- حماية الديمو ----------
-     لو الإعدادات لسه ديمو سينيوريتا والموقع مش على رابط الديمو،
+     لو الإعدادات لسه ديمو الكشك والموقع مش على رابط الديمو،
      كل أزرار الطلب والاتصال بتتقفل (التفاصيل في assets/js/guard.js). */
   const GUARD = window.ZORG_GUARD || { active: false };
   const lockLink = (a) => {
@@ -100,7 +120,10 @@
     phoneLink.innerHTML = `<bdi dir="ltr">${esc(C.contact.phoneDisplay || C.contact.phone)}</bdi>`;
   }
   const mapLink = $("#mapLink");
-  if (mapLink && C.contact?.mapUrl) mapLink.href = C.contact.mapUrl;
+  if (mapLink) {
+    if (C.contact?.mapUrl) mapLink.href = C.contact.mapUrl;
+    else mapLink.remove();   // مطعم من غير عنوان معلن = مفيش زرار خريطة
+  }
   const creditLink = $("#creditLink");
   if (creditLink && C.footer?.credit?.url) creditLink.href = C.footer.credit.url;
   const year = $("#year");
@@ -140,19 +163,20 @@
         aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(c.name)}</button>`).join("");
 
     panelsEl.innerHTML = cats.map((c, i) => {
+      const labels = Array.isArray(c.sizeLabels) && c.sizeLabels.length ? c.sizeLabels : sizeLabels;
       const hasSizes = (c.items || []).some(it => Array.isArray(it.sizes) && it.sizes.length);
       const legend = hasSizes ? `
         <div class="legend" aria-hidden="true">
           <span>الصنف</span>
-          ${sizeLabels.map(l => `<span>${esc(l)}</span>`).join("")}
+          ${labels.map(l => `<span>${esc(l)}</span>`).join("")}
         </div>` : "";
       const rows = (c.items || []).map(it => {
         const tag = it.tag ? `<span class="dish-tag">${esc(it.tag)}</span>` : "";
         const desc = it.desc ? `<span class="dish-desc">${esc(it.desc)}</span>` : "";
         if (Array.isArray(it.sizes) && it.sizes.length) {
           const sizes = it.sizes.map((p, si) => `
-            <a class="sz" href="${orderLink(it.name, sizeLabels[si], p)}" ${orderAttrs}
-               aria-label="اطلب ${esc(it.name)} ${esc(sizeLabels[si] || "")} بـ ${fmt(p)} جنيه" title="${esc(sizeLabels[si] || "")}">
+            <a class="sz" href="${orderLink(it.name, labels[si], p)}" ${orderAttrs}
+               aria-label="اطلب ${esc(it.name)} ${esc(labels[si] || "")} بـ ${fmt(p)} جنيه" title="${esc(labels[si] || "")}">
               ${fmt(p)}<small>ج</small></a>`).join("");
           return `<li class="dish"><span class="dish-name">${esc(it.name)}${tag}</span>${sizes}${desc}</li>`;
         }
@@ -282,6 +306,11 @@
 
   /* ---------- بيانات جوجل (SEO) ---------- */
   if (brand.name) {
+    /* العنوان بيتكتب بس لو العميل له عنوان معلن — مفيش مدينة متحطوطة بالافتراض */
+    const postal = {};
+    if (C.contact?.address) postal.streetAddress = C.contact.address;
+    if (C.place?.city) postal.addressLocality = C.place.city;
+    if (C.place?.country) postal.addressCountry = C.place.country;
     const ld = {
       "@context": "https://schema.org",
       "@type": "Restaurant",
@@ -289,17 +318,12 @@
       description: C.hero?.subtitle || "",
       image: C.hero?.image ? new URL(C.hero.image, location.href).href : undefined,
       telephone: C.contact?.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: (C.place?.lines || []).join("، ") || C.contact?.address || "",
-        addressLocality: "الإسكندرية",
-        addressCountry: "EG"
-      },
-      servesCuisine: ["Pizza", "Waffle"],
+      servesCuisine: C.place?.cuisine,
       priceRange: "EGP",
       url: location.href,
       hasMenu: location.href + "#menu"
     };
+    if (Object.keys(postal).length) ld.address = Object.assign({ "@type": "PostalAddress" }, postal);
     if (hasHours) ld.openingHours = C.hours.map(h => `${h.open}-${h.close}`);
     const s = document.createElement("script");
     s.type = "application/ld+json";
