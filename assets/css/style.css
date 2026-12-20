@@ -12,8 +12,8 @@
 @font-face{font-family:"Plex Arabic";src:url("../../fonts/ibm-plex-sans-arabic-400-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
-  --bg:#0a0a0a; --surface:#151310; --text:#f4efe6; --muted:#a89f92;
-  --accent:#bfa050; --accent-text:#12100b; --accent-rgb:191,160,80;
+  --bg:#0a0a0a; --surface:#151116; --text:#f4efe6; --muted:#a89f92;
+  --accent:#B04462; --accent-text:#F4EFE6; --accent-rgb:176,68,98;
   --line:rgba(245,240,234,.10);
   --line-2:rgba(245,240,234,.20);
   --r:20px; --r-lg:26px;
@@ -101,10 +101,10 @@ p{margin:0}
 .ha{display:flex;align-items:center;gap:.55rem}
 .badge{display:none;align-items:center;gap:.4rem;font-size:.74rem;color:var(--muted);white-space:nowrap}
 .badge .dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.16)}
-.badge[data-state="open"]{color:#8fce9a}
-.badge[data-state="open"] .dot{background:#5fc46f;box-shadow:0 0 0 3px rgba(95,196,111,.18)}
-.badge[data-state="closed"]{color:#c98b80}
-.badge[data-state="closed"] .dot{background:#c9786a;box-shadow:0 0 0 3px rgba(201,120,106,.16)}
+.badge[data-state="open"]{color:var(--accent)}
+.badge[data-state="open"] .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.18)}
+.badge[data-state="closed"]{color:var(--accent)}
+.badge[data-state="closed"] .dot{background:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.16)}
 .burger{width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--line-2);background:transparent;position:relative;display:block}
 .burger span{position:absolute;inset-inline:.62rem;height:1.5px;background:var(--text);transition:transform .3s var(--ease),opacity .2s}
 .burger span:first-child{top:calc(50% - 3.5px)}
@@ -340,7 +340,7 @@ p{margin:0}
    ============================================================ */
 .guard{
   position:fixed;inset-inline:0;top:0;z-index:200;
-  background:#f2b544;color:#1a1206;
+  background:var(--accent);color:var(--accent-text);
   padding:.75rem 1rem;
   box-shadow:0 6px 24px rgba(0,0,0,.55);
   font-size:.82rem;line-height:1.6;
@@ -355,13 +355,13 @@ p{margin:0}
 }
 .guard-en{opacity:.82;font-size:.76rem}
 .guard.is-flash{animation:guardFlash .55s ease}
-@keyframes guardFlash{0%,100%{background:#f2b544}40%{background:#ffd77d}}
+@keyframes guardFlash{0%,100%{background:var(--accent)}40%{background:rgba(var(--accent-rgb),.82)}}
 html.guard-on body{padding-top:var(--guard-h,0px)}
 html.guard-on .hdr{top:var(--guard-h,0px)}
 html.guard-on .nav{top:var(--guard-h,0px)}
 html.guard-on .skip{top:calc(var(--guard-h,0px) + .5rem)}
 html.guard-on [data-guard-blocked]{opacity:.5;cursor:not-allowed;filter:grayscale(.35)}
-html.guard-on [data-guard-blocked]:focus-visible{outline:2px dashed #f2b544;outline-offset:3px}
+html.guard-on [data-guard-blocked]:focus-visible{outline:2px dashed var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.guard.is-flash{animation:none}}
 
 /* ---------- هيرو الديسكتوب: صورة على جنب بتدوب في الأسود ---------- */

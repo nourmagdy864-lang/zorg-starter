@@ -43,7 +43,7 @@
    - `og.webp` 1200×630 لصفحات السوشيال.
    - سيبها WebP بجودة ~80.
 4. **غيّر اسم وهوية الـ PWA** في `manifest.webmanifest`، واستبدل الأيقونات في `assets/icons/` (192، 512، maskable 512، apple-touch 180).
-5. **افتح `sw.js` وغيّر رقم النسخة** `zorg-starter-v6` لاسم العميل (مثال `sofra-v1`)، وزوّد الرقم كل مرة تعدّل الموقع.
+5. **افتح `sw.js` وغيّر رقم النسخة** `zorg-starter-v9` لاسم العميل (مثال `sofra-v1`)، وزوّد الرقم كل مرة تعدّل الموقع.
 6. **انشر:** Settings → Pages → Branch: `main` / root. الموقع بيبقى على `https://<user>.github.io/<repo>/`.
 
 ---

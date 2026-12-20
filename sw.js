@@ -3,7 +3,7 @@
    الطريقة: الشبكة الأول دايمًا (عشان أي تعديل يوصل فورًا للزوار)،
    والكاش بيشتغل بديل بس لو النت وقع.
    غيّر رقم النسخة (v1 → v2 …) لما تغيّر قائمة الملفات الأساسية. */
-const CACHE = "zorg-starter-v8";
+const CACHE = "zorg-starter-v9";
 const CORE = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "assets/css/style.css", "assets/js/guard.js", "assets/js/app.js", "assets/js/qr.min.js",
