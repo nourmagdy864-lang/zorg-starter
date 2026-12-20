@@ -1,7 +1,7 @@
 /* Zorg Starter — service worker
    بيخلي الموقع يفتح بسرعة وبيشتغل أوفلاين.
    غيّر رقم النسخة (v1 → v2) كل مرة تعدّل الموقع عشان الزوار يشوفوا الجديد. */
-const CACHE = "zorg-starter-v1";
+const CACHE = "zorg-starter-v2";
 const CORE = [
   "./", "index.html", "config.js", "manifest.webmanifest",
   "assets/css/style.css", "assets/js/app.js", "assets/js/qr.min.js",
@@ -28,8 +28,7 @@ self.addEventListener("fetch", (e) => {
     // الشبكة الأول، والكاش لو النت وقع
     e.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy));
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       }).catch(() => caches.match(req).then((r) => r || caches.match("index.html")))
     );
@@ -37,8 +36,7 @@ self.addEventListener("fetch", (e) => {
   }
   e.respondWith(
     caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy));
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     }).catch(() => cached))
   );
