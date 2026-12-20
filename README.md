@@ -37,7 +37,7 @@
    - لو المطعم ليه مواعيد ثابتة، املا `hours` وبتظهر شارة "مفتوح/مقفول دلوقتي" لوحدها. لو مفيش، سيبها `[]` واكتب `contact.badge`.
 3. **بدّل الصور** في `assets/img/` بصور العميل بنفس الأسماء:
    - `hero.webp` (موبايل، 1200px عرض) و`hero-wide.webp` (ديسكتوب، 1800px).
-   - `chef.webp`, `pizza-board.webp`, `pizza-oven.webp`, `oven-fire.webp`, `waffle-strawberry.webp`, `waffle-chocolate.webp`, `pizza-margherita.webp`, `sign.webp`.
+   - `chef.webp`, `pizza-board.webp`, `pizza-oven.webp`, `oven-fire.webp`, `waffle-strawberry.webp`, `waffle-chocolate.webp`, `pizza-margherita.webp`.
    - `og.webp` 1200×630 لصفحات السوشيال.
    - سيبها WebP بجودة ~80.
 4. **غيّر اسم وهوية الـ PWA** في `manifest.webmanifest`، واستبدل الأيقونات في `assets/icons/` (192، 512، maskable 512، apple-touch 180).
