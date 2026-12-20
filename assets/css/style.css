@@ -329,3 +329,35 @@ p{margin:0}
   .reveal{opacity:1;transform:none}
   .hero-media img{transform:none}
 }
+
+/* ============================================================
+   حماية الديمو — البانر والأزرار المقفولة
+   كل ده بيشتغل بس لما <html> ياخد كلاس guard-on، يعني الإعدادات
+   لسه ديمو سينيوريتا والموقع مش على رابط الديمو. على الديمو نفسه
+   مفيش أي ستايل من هنا بيتطبق.
+   ============================================================ */
+.guard{
+  position:fixed;inset-inline:0;top:0;z-index:200;
+  background:#f2b544;color:#1a1206;
+  padding:.75rem 1rem;
+  box-shadow:0 6px 24px rgba(0,0,0,.55);
+  font-size:.82rem;line-height:1.6;
+}
+.guard-in{max-width:var(--wrap);margin-inline:auto}
+.guard-txt{display:flex;flex-direction:column;gap:.2rem}
+.guard b{font-family:var(--display);font-weight:700;font-size:.9rem;line-height:1.35}
+.guard code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78em;
+  background:rgba(0,0,0,.13);padding:.05em .35em;border-radius:.35em;
+  direction:ltr;unicode-bidi:embed;
+}
+.guard-en{opacity:.82;font-size:.76rem}
+.guard.is-flash{animation:guardFlash .55s ease}
+@keyframes guardFlash{0%,100%{background:#f2b544}40%{background:#ffd77d}}
+html.guard-on body{padding-top:var(--guard-h,0px)}
+html.guard-on .hdr{top:var(--guard-h,0px)}
+html.guard-on .nav{top:var(--guard-h,0px)}
+html.guard-on .skip{top:calc(var(--guard-h,0px) + .5rem)}
+html.guard-on [data-guard-blocked]{opacity:.5;cursor:not-allowed;filter:grayscale(.35)}
+html.guard-on [data-guard-blocked]:focus-visible{outline:2px dashed #f2b544;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.guard.is-flash{animation:none}}

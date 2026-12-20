@@ -70,15 +70,33 @@
   /* ---------- التايتل والوصف ---------- */
   if (brand.name) document.title = `${brand.name} — ${brand.tagline || ""}`.trim();
 
+  /* ---------- حماية الديمو ----------
+     لو الإعدادات لسه ديمو سينيوريتا والموقع مش على رابط الديمو،
+     كل أزرار الطلب والاتصال بتتقفل (التفاصيل في assets/js/guard.js). */
+  const GUARD = window.ZORG_GUARD || { active: false };
+  const lockLink = (a) => {
+    if (!a) return a;
+    a.setAttribute("href", "#");
+    a.setAttribute("data-guard-blocked", "1");
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("target");
+    return a;
+  };
+  const orderAttrs = GUARD.active ? 'data-guard-blocked="1" aria-disabled="true"' : 'target="_blank" rel="noopener"';
+
   /* ---------- واتساب وتليفون ---------- */
   const waBase = C.contact?.whatsapp ? `https://wa.me/${C.contact.whatsapp}` : "";
   const waMsg = (text) => waBase ? `${waBase}?text=${encodeURIComponent(text)}` : "#place";
   const waGeneral = waMsg(C.contact?.whatsappMessage || "");
-  $$("[data-action='whatsapp']").forEach(a => { a.href = waGeneral; a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-action='whatsapp']").forEach(a => {
+    if (GUARD.active) { lockLink(a); return; }
+    a.href = waGeneral; a.target = "_blank"; a.rel = "noopener";
+  });
 
   const phoneLink = $("#phoneLink");
   if (phoneLink && C.contact?.phone) {
-    phoneLink.href = `tel:${C.contact.phone}`;
+    if (GUARD.active) lockLink(phoneLink);
+    else phoneLink.href = `tel:${C.contact.phone}`;
     phoneLink.innerHTML = `<bdi dir="ltr">${esc(C.contact.phoneDisplay || C.contact.phone)}</bdi>`;
   }
   const mapLink = $("#mapLink");
@@ -114,6 +132,7 @@
   const orderHref = (name, size, price) => waMsg(
     orderTpl.replace("{name}", name).replace("{size}", size || "").replace("{price}", fmt(price))
   );
+  const orderLink = (name, size, price) => (GUARD.active ? "#" : orderHref(name, size, price));
 
   if (tabsEl && panelsEl && cats.length) {
     tabsEl.innerHTML = cats.map((c, i) => `
@@ -132,14 +151,14 @@
         const desc = it.desc ? `<span class="dish-desc">${esc(it.desc)}</span>` : "";
         if (Array.isArray(it.sizes) && it.sizes.length) {
           const sizes = it.sizes.map((p, si) => `
-            <a class="sz" href="${orderHref(it.name, sizeLabels[si], p)}" target="_blank" rel="noopener"
+            <a class="sz" href="${orderLink(it.name, sizeLabels[si], p)}" ${orderAttrs}
                aria-label="اطلب ${esc(it.name)} ${esc(sizeLabels[si] || "")} بـ ${fmt(p)} جنيه" title="${esc(sizeLabels[si] || "")}">
               ${fmt(p)}<small>ج</small></a>`).join("");
           return `<li class="dish"><span class="dish-name">${esc(it.name)}${tag}</span>${sizes}${desc}</li>`;
         }
         return `<li class="dish">
           <span class="dish-name">${esc(it.name)}${tag}</span>
-          <a class="dish-single" href="${orderHref(it.name, "", it.price)}" target="_blank" rel="noopener"
+          <a class="dish-single" href="${orderLink(it.name, "", it.price)}" ${orderAttrs}
              aria-label="اطلب ${esc(it.name)} بـ ${fmt(it.price)} جنيه">${fmt(it.price)}<small>ج</small></a>${desc}</li>`;
       }).join("");
       return `<div class="menu-panel" role="tabpanel" id="panel-${esc(c.id)}" aria-labelledby="tab-${esc(c.id)}" ${i === 0 ? "" : "hidden"}>
@@ -172,7 +191,7 @@
         <h3>${esc(o.title)}</h3>
         <div class="of-row">
           <p class="ofp">${fmt(o.price)}<i>جنيه</i></p>
-          <a class="btn btn-ghost btn-sm ofbtn" href="${orderHref(o.title, "", o.price)}" target="_blank" rel="noopener">اطلب</a>
+          <a class="btn btn-ghost btn-sm ofbtn" href="${orderLink(o.title, "", o.price)}" ${orderAttrs}>اطلب</a>
         </div>
       </article>`).join("");
   }
